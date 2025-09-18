@@ -1,12 +1,13 @@
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
-import { Text } from '@/components/ui/text';
-import { THEME } from '@/lib/theme';
 import { Link, Stack } from 'expo-router';
 import { MoonStarIcon, StarIcon, SunIcon } from 'lucide-react-native';
 import { useColorScheme } from 'nativewind';
 import * as React from 'react';
 import { Image, type ImageStyle, View } from 'react-native';
+
+import { Button } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icon';
+import { Text } from '@/components/ui/text';
+import { THEME } from '@/lib/theme';
 
 const LOGO = {
   light: require('@/assets/images/react-native-reusables-light.png'),
@@ -42,7 +43,11 @@ export default function Screen() {
     <>
       <Stack.Screen options={SCREEN_OPTIONS[colorScheme ?? 'light']} />
       <View className="flex-1 items-center justify-center gap-8 p-4">
-        <Image source={LOGO[colorScheme ?? 'light']} style={IMAGE_STYLE} resizeMode="contain" />
+        <Image
+          resizeMode="contain"
+          source={LOGO[colorScheme ?? 'light']}
+          style={IMAGE_STYLE}
+        />
         <View className="gap-2 p-4">
           <Text className="ios:text-foreground font-mono text-sm text-muted-foreground">
             1. Edit <Text variant="code">app/index.tsx</Text> to get started.
@@ -52,12 +57,14 @@ export default function Screen() {
           </Text>
         </View>
         <View className="flex-row gap-2">
-          <Link href="https://reactnativereusables.com" asChild>
+          <Link asChild href="https://reactnativereusables.com">
             <Button>
               <Text>Browse the Docs</Text>
             </Button>
           </Link>
-          <Link href="https://github.com/founded-labs/react-native-reusables" asChild>
+          <Link
+            asChild
+            href="https://github.com/founded-labs/react-native-reusables">
             <Button variant="ghost">
               <Text>Star the Repo</Text>
               <Icon as={StarIcon} />
@@ -79,10 +86,10 @@ function ThemeToggle() {
 
   return (
     <Button
+      className="rounded-full web:mx-4"
       onPressIn={toggleColorScheme}
       size="icon"
-      variant="ghost"
-      className="rounded-full web:mx-4">
+      variant="ghost">
       <Icon as={THEME_ICONS[colorScheme ?? 'light']} className="size-5" />
     </Button>
   );
